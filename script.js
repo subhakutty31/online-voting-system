@@ -1,15 +1,14 @@
-document.getElementById("voteForm").addEventListener("submit", function (e) {
-    e.preventDefault();
+// Corrected script.js
 
-    const selectedVote = document.querySelector('input[name="vote"]:checked');
-    const result = document.getElementById("result");
+// Function to update the current date and time
+function updateDateTime() {
+    const now = new Date();
+    const utcDateTime = now.toISOString().replace('T', ' ').substr(0, 19);
+    document.getElementById('currentDateTime').innerText = utcDateTime;
+}
 
-    if (!selectedVote) {
-        result.textContent = "❌ Please select a candidate.";
-        result.style.color = "#ff6b6b";
-        return;
-    }
+// Event listener for button click
+document.getElementById('updateButton').addEventListener('click', updateDateTime);
 
-    result.textContent = `✅ Your vote for "${selectedVote.value}" has been recorded.`;
-    result.style.color = "#7CFF7C";
-});
+// Initial call to display date and time immediately on load
+updateDateTime();
